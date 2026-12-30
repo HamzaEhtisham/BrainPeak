@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Medical imaging data and generated artifacts
+# Do not commit patient scans, derived volumes, reports, or caches.
+data/raw/**
+data/workspace/**
+data/reports/**
+data/uploads_2d/**
+weights/**
+models/**
+*.pkl
+*.joblib
+*.ubj
+
+# Medical imaging files are private regardless of their location.
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.nrrd
+*.nhdr
+
+# Keep the repository data layout discoverable without tracking contents.
+!data/raw/.gitkeep
+!data/workspace/.gitkeep
+!data/reports/.gitkeep

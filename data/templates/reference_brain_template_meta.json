@@ -1,0 +1,82 @@
+{
+  "disclaimer": "Mirrored healthy-hemisphere shape template derived locally from BraTS 2020; not clinical atlas data and not any patient's tumor anatomy. No patient intensities or tumor labels are stored.",
+  "mask_encoding": "binary",
+  "mask_shape_zyx": [
+    95,
+    118,
+    98
+  ],
+  "source_case_verification": {
+    "bounding_box_voxels_zyx": [
+      91,
+      112,
+      92
+    ],
+    "connected_components": 1,
+    "healthy_hemisphere": "low_index",
+    "interior_holes_after_fill": 0,
+    "midline_axis_voxel_xyz": 0,
+    "midline_voxel_index": 119.0,
+    "minimum_tumor_distance_from_midline_mm": 21.0,
+    "source_affine": [
+      [
+        -1.0,
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      [
+        -0.0,
+        -1.0,
+        -0.0,
+        239.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "source_case_id": "BraTS20_Training_007",
+    "source_nifti_shape_xyz": [
+      240,
+      240,
+      155
+    ],
+    "source_spacing_mm_xyz": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "symmetry_iou": 1.0,
+    "template_grid_shape_zyx": [
+      95,
+      118,
+      98
+    ],
+    "template_spacing_mm_zyx": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "template_voxels": 409374,
+    "tumor_voxels_in_healthy_hemisphere": 0,
+    "tumor_voxels_total": 39772,
+    "tumor_voxels_within_midline_margin": 0
+  },
+  "spacing_mm_zyx": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "template_guided": true,
+  "template_method": "binary T1 nonzero envelope from a seg-verified tumor-free hemisphere, mirrored across the midsagittal plane and resampled to isotropic spacing",
+  "template_source": "BraTS20_Training_007; mirrored low_index healthy hemisphere"
+}

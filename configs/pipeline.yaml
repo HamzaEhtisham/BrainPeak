@@ -1,0 +1,190 @@
+# Offline/on-premise configuration for the brain-tumor DIP pipeline.
+# All paths are project-relative unless explicitly documented otherwise.
+# Real scans must not be used for validation until a real-data protocol is added.
+
+project:
+  name: BrainPeak
+  data_source: SYNTHETIC_PHANTOM  # CONFIGURABLE: switch only when real-data validation is approved.
+  offline_only: true
+
+paths:
+  raw_data: data/raw  # CONFIGURABLE: input DICOM/NIfTI/NRRD directory.
+  workspace: data/workspace  # CONFIGURABLE: per-case derived artifacts and cache.
+  reports: data/reports  # CONFIGURABLE: generated reports.
+
+brats:
+  # Applied only inside data/raw/<case_id>; exactly one match is required.
+  # CONFIGURABLE: set to the actual segmentation filename pattern used by the local dataset.
+  segmentation_pattern: "*seg.nii.gz"
+  prealigned: true  # BraTS 2020 is pre-skull-stripped, co-registered, and nominally 1 mm³.
+  # BraTS IDs -> this project's configured exclusive label IDs; unknown source IDs are preserved and reported.
+  label_mapping:
+    "1": 2  # NCR/NET -> non-enhancing core.
+    "2": 1  # ED -> edema.
+    "4": 3  # ET -> enhancing tumor.
+  benchmark_slice_policy: center_axial  # CONFIGURABLE: Mustaqeem 2012 implementation is 2-D only.
+
+brats_batch:
+  default_limit: 5  # CONFIGURABLE: process at most this many validated cases unless --limit 0 is explicit.
+  baseline_enabled: true  # CONFIGURABLE: the 2012 comparison runs on one clearly disclosed central slice.
+  ingest_mode: copy  # CONFIGURABLE: copies only selected cases into data/raw; external symlinks are rejected.
+
+
+burden_analysis:
+  already_skull_stripped: true  # This viewer uses the saved preprocessing brain mask; raw-image head extraction is not inferred.
+  moderate_threshold_pct: 5.0
+  severe_threshold_pct: 15.0
+
+io:
+  # NPZ is the Phase 1 metadata-preserving local artifact format.
+  # DICOM/NIfTI/NRRD adapters require their optional packages before use.
+  preferred_artifact_format: npz
+  preserve_spacing_origin_direction: true
+
+baseline:
+  mustaqeem_2012:
+    enabled: true
+    median_filter_size: 3  # CONFIGURABLE: paper specifies median denoising, not kernel size.
+    gaussian_sigma: 1.0  # CONFIGURABLE: paper specifies Gaussian high-pass sharpening, not sigma.
+    threshold_mode: absolute  # CONFIGURABLE: paper does not publish the numeric threshold.
+    threshold_value: 128.0  # CONFIGURABLE: tune on validation data; input convention is grayscale intensity.
+    watershed:
+      connectivity: 8  # CONFIGURABLE: 4 or 8-connected 2-D neighborhoods.
+      gradient_sigma: 1.0  # CONFIGURABLE: tune on validation data.
+      foreground_seed_erosion_iterations: 1  # CONFIGURABLE: marker construction is not specified by the paper.
+    morphology:
+      structuring_element: disk  # Paper explicitly shows strel('disk', 1).
+      radius: 1  # CONFIGURABLE: paper example uses radius 1.
+      erosion_iterations: 1  # CONFIGURABLE: paper specifies erosion after watershed.
+      dilation_iterations: 1  # CONFIGURABLE: paper specifies dilation after erosion.
+
+quality_gate:
+  enabled: true
+  min_snr_db: 10.0  # CONFIGURABLE: tune on validation data.
+  max_laplacian_variance: 1000000.0  # CONFIGURABLE: tune on validation data.
+  max_clipped_voxel_fraction: 0.01  # CONFIGURABLE: tune on validation data.
+  clipping_lower_bound: null  # CONFIGURABLE: set for acquisitions with a declared lower intensity bound.
+  clipping_upper_bound: null  # CONFIGURABLE: set for acquisitions with a declared upper intensity bound.
+  background_quantile: 0.10  # CONFIGURABLE: tune on validation data.
+  signal_quantile: 0.90  # CONFIGURABLE: tune on validation data.
+  require_expected_sequences: false  # CONFIGURABLE: set for a defined acquisition protocol.
+
+preprocessing:
+  bias_correction:
+    enabled: true
+    method: n4  # CONFIGURABLE: requires an installed local imaging backend.
+    shrink_factor: 2  # CONFIGURABLE: tune on validation data.
+    number_of_iterations: [50, 50, 30, 20]  # CONFIGURABLE: tune on validation data.
+    fallback_gaussian_sigma: 8.0  # CONFIGURABLE: tune on validation data.
+    minimum_intensity: 1.0e-6  # CONFIGURABLE: tune on validation data.
+  registration:
+    enabled: true
+    transform: rigid_affine  # CONFIGURABLE: tune on validation data.
+    reference_sequence: t2_flair  # CONFIGURABLE: match the acquisition protocol.
+    fallback_max_translation_voxels: 32.0  # CONFIGURABLE: translation-only fallback limit.
+    interpolation_order: 1  # CONFIGURABLE: 0 nearest, 1 linear, 3 cubic.
+    metric_histogram_bins: 50  # CONFIGURABLE: SimpleITK Mattes mutual-information bins.
+    optimizer_learning_rate: 1.0  # CONFIGURABLE: tune on validation data.
+    optimizer_iterations: 100  # CONFIGURABLE: tune on validation data.
+    shrink_factors: [4, 2, 1]  # CONFIGURABLE: multiresolution registration pyramid.
+    smoothing_sigmas_mm: [2.0, 1.0, 0.0]  # CONFIGURABLE: physical smoothing per pyramid level.
+  skull_strip:
+    method: classical_watershed  # Classical morphology only; no model weights are required.
+    brain_threshold_quantile: 0.10  # CONFIGURABLE: tune on validation data.
+    connectivity: 26  # CONFIGURABLE: 6, 18, or 26 for 3-D components.
+    closing_iterations: 1  # CONFIGURABLE: tune on validation data.
+    opening_iterations: 1  # CONFIGURABLE: tune on validation data.
+    minimum_component_voxels: 100  # CONFIGURABLE: tune on validation data.
+  normalize:
+    method: zscore_inside_brain_mask  # CONFIGURABLE: tune on validation data.
+    target_spacing_mm: [1.0, 1.0, 1.0]  # CONFIGURABLE: tune on validation data.
+    interpolation_order: 1  # CONFIGURABLE: 0 nearest, 1 linear, 3 cubic.
+    minimum_standard_deviation: 1.0e-6  # CONFIGURABLE: tune on validation data.
+
+segmentation:
+  labels:
+    background: 0
+    edema: 1
+    non_enhancing_core: 2
+    enhancing_tumor: 3
+    colors:
+      background: "#0b1220"
+      edema: "#3491ff"
+      non_enhancing_core: "#ffd43b"
+      enhancing_tumor: "#ff414d"
+  watershed:
+    compactness: 0.0  # CONFIGURABLE: tune on validation data.
+    distance_minimum: 2.0  # CONFIGURABLE: marker separation in voxels; tune on validation data.
+    intensity_threshold: 0.0  # CONFIGURABLE: tune on validation data.
+    connectivity: 26  # CONFIGURABLE: 6, 18, or 26 for 3-D neighborhoods.
+    minimum_marker_voxels: 5  # CONFIGURABLE: tune on validation data.
+  fusion:
+    use_t2_context: true  # Pre-aligned BraTS batch only. Set false to reproduce the two-channel baseline.
+    t2_flair_weight: 0.5  # CONFIGURABLE: tune on validation data.
+    t1ce_weight: 0.5  # CONFIGURABLE: tune on validation data.
+    edema_threshold: 1.5  # CONFIGURABLE: tune on validation data.
+    core_threshold: 2.0  # CONFIGURABLE: tune on validation data.
+    enhancing_threshold: 2.0  # CONFIGURABLE: tune on validation data.
+  postprocess:
+    min_component_voxels: 10  # CONFIGURABLE: tune on validation data.
+    closing_radius_voxels: 1  # CONFIGURABLE: tune on validation data.
+    connectivity: 26  # CONFIGURABLE: 6, 18, or 26 for 3-D components.
+
+
+radiomics:
+  enabled: false  # CONFIGURABLE: requires local PyRadiomics installation.
+  bin_width: 25.0  # CONFIGURABLE: tune on validation data.
+  resampled_pixel_spacing_mm: [1.0, 1.0, 1.0]  # CONFIGURABLE: tune on validation data.
+  label: 1  # CONFIGURABLE: match the project label convention.
+
+clinical:
+  longitudinal:
+    registration_transform: rigid_affine  # CONFIGURABLE: tune on validation data.
+  rano:
+    minimum_orthogonal_diameter_mm: 10.0  # CONFIGURABLE: per RANO 2.0 protocol.
+    volume_unit: cm3
+
+image_2d:
+  max_upload_size_mb: 50  # CONFIGURABLE: hard upload limit enforced by the local API.
+  max_input_pixels: 16777216  # CONFIGURABLE: hard decoded source-image safety ceiling before resizing.
+  max_pixels: 1048576  # CONFIGURABLE: maximum analysis-grid pixels after resizing.
+  max_working_side_px: 1024  # CONFIGURABLE: larger 2D photos are resized to this maximum side for CPU safety.
+  minimum_dimension_px: 32  # Reject images too small for meaningful spatial processing.
+  preprocessing:
+    median_filter_size: 3  # CONFIGURABLE: odd kernel size for deterministic denoising.
+    lower_contrast_percentile: 1.0  # CONFIGURABLE: tune on representative local slices.
+    upper_contrast_percentile: 99.0  # CONFIGURABLE: tune on representative local slices.
+  relief_preview:
+    maximum_dimension_px: 512  # CONFIGURABLE: downsample limit for optional visualization.
+
+upload_3d:
+  max_file_mb: 250  # CONFIGURABLE: maximum streamed size for each 3D source file.
+  max_case_total_mb: 600  # CONFIGURABLE: aggregate input size per uploaded case.
+  max_dicom_files_per_sequence: 512  # CONFIGURABLE: single-series DICOM slice-count guard.
+  max_volume_voxels: 134217728  # CONFIGURABLE: preflight cap for decoded volume memory use.
+  supported_extensions: [".nii", ".nii.gz", ".nrrd", ".dcm"]
+
+convert_2d_to_3d:
+  max_image_mb: 50  # CONFIGURABLE: maximum streamed size for each source image.
+  max_case_total_mb: 2000  # CONFIGURABLE: aggregate stack upload size, scaled with the per-image budget.
+  min_stack_slices: 4  # CONFIGURABLE: minimum number of sequential 2D images.
+  max_stack_slices: 256  # CONFIGURABLE: maximum number of sequential 2D images.
+  min_dimension_px: 32  # Reject 2D inputs smaller than this width or height.
+  max_pixels: 16777216  # CONFIGURABLE: decoded pixel cap for each uploaded 2D image.
+  max_working_side_px: 1024  # CONFIGURABLE: standard 2D input cap; preserved for stacks and legacy extrusion modes.
+  auto_isotropic_working_side_px: 256  # CONFIGURABLE: compact working grid for single-image ellipsoidal pseudo-3D volumes.
+  default_depth_slices: 21  # CONFIGURABLE: odd pseudo-depth for a single-slice demonstration.
+  min_depth_slices: 9  # CONFIGURABLE: allowed odd pseudo-depth lower bound.
+  max_depth_slices: 63  # CONFIGURABLE: allowed odd pseudo-depth upper bound.
+  default_spacing_mm: [1.0, 1.0, 1.0]  # CONFIGURABLE: assumed [dx, dy, dz] for converted inputs.
+  min_spacing_mm: 0.05  # CONFIGURABLE: allowed assumed spacing lower bound.
+  max_spacing_mm: 20.0  # CONFIGURABLE: allowed assumed spacing upper bound.
+  default_extrusion_mode: template_brain  # CONFIGURABLE: locally derived mirrored shape template; depth remains estimated.
+  available_extrusion_modes: [template_brain, ellipsoidal_prior, gaussian_taper, constant_slab]
+  default_depth_mode: manual
+  available_depth_modes: [manual, auto_isotropic]
+  gaussian_sigma_fraction: 0.2  # CONFIGURABLE: sigma as a fraction of pseudo-depth.
+
+runtime:
+  random_seed: 20261219  # CONFIGURABLE: reproducibility seed for synthetic validation.
+  max_workers: 1  # CONFIGURABLE: tune for the local machine.
