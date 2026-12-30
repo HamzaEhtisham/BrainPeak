@@ -16,7 +16,7 @@ export function caseInfo(item) {
 
 const PAGE_SIZE = 8;
 
-export default function CaseLibrary({ cases, onOpen, loading, offline }) {
+export default function CaseLibrary({ published, cases, onOpen, loading, offline }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [type, setType] = useState("");
@@ -33,16 +33,16 @@ export default function CaseLibrary({ cases, onOpen, loading, offline }) {
   const change = setter => event => { setter(event.target.value); setPage(0); };
   const reset = () => { setQuery(""); setType(""); setStatus(""); setPage(0); };
   const metrics = [
-    [Database, "Local cases", cases.length, ""],
+    [Database, published ? "Saved cases" : "Local cases", cases.length, ""],
     [CircleCheck, "Viewer ready", records.filter(r => r.status === "Ready").length, "ready"],
-    [Clock3, "Need processing", records.filter(r => r.status === "Needs processing").length, "pending"]
+    published ? [Layers, "With labels", cases.filter(item => item.paths.seg).length, ""] : [Clock3, "Need processing", records.filter(r => r.status === "Needs processing").length, "pending"]
   ];
 
   return <>
     <section className="bp-overview">
       <div className="bp-overview-copy">
         <h2>Workspace overview</h2>
-        <p>Search local cases, prepare scans and review segmentations.</p>
+        <p>{published ? "Browse saved MRI slices and labels. Uploads and processing require the local app." : "Search local cases, prepare scans and review segmentations."}</p>
         <div className="bp-totals">
           {metrics.map(([Icon, label, value, tone]) => <div key={label} className={tone}>
             <span><Icon size={16} />{label}</span>

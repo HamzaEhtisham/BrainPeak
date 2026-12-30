@@ -223,3 +223,7 @@ input[type=file]::file-selector-button{background:#1c3046;color:#d9e7f6;padding:
 .bp-totals>div{padding-left:7px}
 }
 
+
+.bp-saved { padding: 20px; display: grid; gap: 16px; text-align: center; }
+.bp-saved canvas { width: min(100%, 55vh, 620px); margin: auto; background: black; }
+.bp-saved input[type=range] { display: block; width: min(100%, 620px); margin: 12px auto; accent-color: #53dfd0; }

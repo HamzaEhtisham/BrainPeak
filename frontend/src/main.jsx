@@ -9,11 +9,15 @@ import { LayoutGrid, UploadCloud, ScanLine, Plus, ChevronRight, ShieldCheck, Mon
 import CaseLibrary, { caseInfo } from "./CaseLibrary.jsx";
 import "./brainpeak.css";
 
+import PublishedViewer from "./PublishedViewer.jsx";
+import publishedCases from "./publishedCases.json";
+
+const published = window.location.hostname.endsWith(".workers.dev") || import.meta.env.VITE_PUBLISHED_LIBRARY === "true";
 const PANELS = [
   { id: "Dashboard", label: "Overview", Icon: LayoutGrid },
   { id: "Data Input / Upload", label: "Upload scan", Icon: UploadCloud },
   { id: "GlassBox Viewer", label: "Viewer", Icon: ScanLine },
-];
+].filter(panel => !published || panel.id !== "Data Input / Upload");
 const INITIAL_COORDINATES = { z: 0, y: 0, x: 0 };
 const PREPROCESS_POLL_INTERVAL_MS = 1000;
 const PREPROCESS_POLL_MAX_ATTEMPTS = 30 * 60;
@@ -110,7 +114,7 @@ function App() {
     setError("");
     setManifestPrefillNotice("");
     setPreprocessInputs({ t1_path: "", t1ce_path: "", t2_path: "", t2_flair_path: "" });
-    if (!selectedCase) return;
+    if (!selectedCase || published) return;
 
     const entry = cases.find((item) => getCaseId(item) === selectedCase);
     if (!entry || typeof entry === "string" || entry.manifest_error) return;
@@ -146,6 +150,11 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (published) {
+      setCases(publishedCases);
+      setHealth({ status: "ok" });
+      return;
+    }
     Promise.all([apiGet("/api/health"), apiGet("/api/cases")])
       .then(([healthPayload, casePayload]) => {
         setHealth(healthPayload);
@@ -162,6 +171,7 @@ function App() {
   }, [activePanel, caseId]);
 
   useEffect(() => {
+    if (published) return;
     let active = true;
     refreshStages(caseId).catch((requestError) => {
       if (active) setError(requestError.message);
@@ -170,7 +180,7 @@ function App() {
   }, [caseId, refreshStages]);
 
   useEffect(() => {
-    if (!caseId) {
+    if (published || !caseId) {
       setJob(null);
       return undefined;
     }
@@ -330,15 +340,15 @@ function App() {
           ))}
         </section>}
         <div className="sidebar-footnote">
-          <ShieldCheck size={19}/><div><strong>Local workspace</strong><p>Data stays on this device</p></div>
+          <ShieldCheck size={19}/><div><strong>{published ? "Public library" : "Local workspace"}</strong><p>{published ? "Read-only access" : "Data stays on this device"}</p></div>
         </div>
       </aside>
       <section className="content">
         <header className="topbar">
           <div className="bp-breadcrumb"><Monitor size={16}/>Workspace<ChevronRight size={14}/><strong>{current.label}</strong></div>
           <div className="bp-actions">
-            <span className={"bp-health " + health.status}><i/>{health.status === "ok" ? "System online" : health.status === "checking" ? "Connecting" : "Disconnected"}</span>
-            {activePanel !== "Data Input / Upload" && <button className="bp-primary" onClick={() => setActivePanel("Data Input / Upload")}><Plus size={17}/>Upload scan</button>}
+            <span className={"bp-health " + health.status}><i/>{published ? "Saved library" : health.status === "ok" ? "System online" : health.status === "checking" ? "Connecting" : "Disconnected"}</span>
+            {!published && activePanel !== "Data Input / Upload" && <button className="bp-primary" onClick={() => setActivePanel("Data Input / Upload")}><Plus size={17}/>Upload scan</button>}
           </div>
         </header>
         <div className="bp-page">
@@ -358,15 +368,16 @@ function App() {
           <details className="technical-details"><summary>Technical details</summary><span>source_kind: {selectedCaseRecord.source_kind} · is_pseudo_3d: {String(selectedCaseRecord.is_pseudo_3d)} · exclude_from_clinical_benchmarks: {String(selectedCaseRecord.exclude_from_clinical_benchmarks)}</span></details>
         </section>}
         {activePanel === "Dashboard" && <>
-          <CaseLibrary cases={cases} onOpen={openCase} loading={health.status === "checking"} offline={health.status === "offline"}/>
-          {caseId && <details className="bp-history"><summary>Processing history / {caseId}</summary><StageList stages={stages}/></details>}
+          <CaseLibrary published={published} cases={cases} onOpen={openCase} loading={health.status === "checking"} offline={health.status === "offline"}/>
+          {!published && caseId && <details className="bp-history"><summary>Processing history / {caseId}</summary><StageList stages={stages}/></details>}
         </>}
         {activePanel === "GlassBox Viewer" && !caseId && <section className="bp-empty viewer-card">
           <ScanLine size={40}/><h3>Choose a scan to review</h3>
           <p>Select a case above or browse the library to find a prepared scan.</p>
           <button className="bp-primary" onClick={() => setActivePanel("Dashboard")}>Browse cases<ChevronRight size={16}/></button>
         </section>}
-        {activePanel === "GlassBox Viewer" && caseId && <ThreeDViewer key={caseId} caseId={caseId} caseRecord={selectedCaseRecord}>
+        {published && activePanel === "GlassBox Viewer" && selectedCaseRecord && <PublishedViewer key={caseId} record={selectedCaseRecord}/>}
+        {!published && activePanel === "GlassBox Viewer" && caseId && <ThreeDViewer key={caseId} caseId={caseId} caseRecord={selectedCaseRecord}>
           <>
 
           <details className="bp-history"><summary>Case files and marker tools</summary>
