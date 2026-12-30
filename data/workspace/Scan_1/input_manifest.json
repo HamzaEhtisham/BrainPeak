@@ -1,0 +1,280 @@
+{
+  "assumed_spacing_mm_xyz": [
+    8.0,
+    8.0,
+    18.766129032258064
+  ],
+  "auto_depth_target_slices": 1164.5,
+  "auto_downsampled": true,
+  "auto_isotropic_spacing_z_mm": 18.766129032258064,
+  "bright_region_detected": true,
+  "case_id": "Scan_1",
+  "component_stats": [
+    {
+      "centroid_yx_px": [
+        142.42827442827442,
+        72.52806652806653
+      ],
+      "component_voxels_2d": 481,
+      "equivalent_radius_mm": 98.98914857842658,
+      "half_depth_mm": 98.98914857842658,
+      "z_extent_slices": 11
+    }
+  ],
+  "conversion_mode": "single_image_pseudo_3d",
+  "created_at": "2026-12-21T05:27:07.905604+00:00",
+  "depth_mode": null,
+  "depth_slices": 63,
+  "downsampled_for_cpu": true,
+  "exclude_from_clinical_benchmarks": true,
+  "extrusion_mode": "template_brain",
+  "foreground_centroid_px": {
+    "x": 127.0,
+    "y": 135.0
+  },
+  "foreground_contour_fallback": {
+    "image": false
+  },
+  "foreground_radii_px": {
+    "x": 72.5,
+    "y": 89.5
+  },
+  "format": "nifti",
+  "is_pseudo_3d": true,
+  "matched_slice_index": 53,
+  "max_working_side_px": 256,
+  "orientation_summary": {
+    "flair": {
+      "coordinate_system": "LPS",
+      "direction_zyx": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm_lps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape_zyx": [
+        63,
+        256,
+        256
+      ],
+      "spacing_mm_zyx": [
+        18.766128540039062,
+        8.0,
+        8.0
+      ]
+    },
+    "t1": {
+      "coordinate_system": "LPS",
+      "direction_zyx": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm_lps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape_zyx": [
+        63,
+        256,
+        256
+      ],
+      "spacing_mm_zyx": [
+        18.766128540039062,
+        8.0,
+        8.0
+      ]
+    },
+    "t1ce": {
+      "coordinate_system": "LPS",
+      "direction_zyx": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm_lps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape_zyx": [
+        63,
+        256,
+        256
+      ],
+      "spacing_mm_zyx": [
+        18.766128540039062,
+        8.0,
+        8.0
+      ]
+    },
+    "t2": {
+      "coordinate_system": "LPS",
+      "direction_zyx": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "origin_mm_lps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "shape_zyx": [
+        63,
+        256,
+        256
+      ],
+      "spacing_mm_zyx": [
+        18.766128540039062,
+        8.0,
+        8.0
+      ]
+    }
+  },
+  "original_bit_depth": 8,
+  "original_dimensions_px": {
+    "height_px": 2048,
+    "width_px": 2048
+  },
+  "paths": {
+    "flair": "Scan_1/flair.nii.gz",
+    "seg": null,
+    "t1": "Scan_1/t1.nii.gz",
+    "t1ce": "Scan_1/t1ce.nii.gz",
+    "t2": "Scan_1/t2.nii.gz"
+  },
+  "pseudo3d_visualization": {
+    "artifact": "pseudo3d/bright_region_preview.npz",
+    "available": true,
+    "brain_half_depth_mm": 581.75,
+    "center_z_voxel": 31.0,
+    "components": [
+      {
+        "centroid_yx_px": [
+          142.42827442827442,
+          72.52806652806653
+        ],
+        "component_voxels_2d": 481,
+        "equivalent_radius_mm": 98.98914857842658,
+        "half_depth_mm": 98.98914857842658,
+        "z_extent_slices": 11
+      }
+    ],
+    "method": "compact_local_ellipsoid_visualization_only",
+    "voxel_count": 3409
+  },
+  "requested_spacing_mm_xyz": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seg_path": null,
+  "sequence_paths": {
+    "flair": "Scan_1/flair.nii.gz",
+    "t1": "Scan_1/t1.nii.gz",
+    "t1ce": "Scan_1/t1ce.nii.gz",
+    "t2": "Scan_1/t2.nii.gz"
+  },
+  "silhouette_iou": 0.945186991162001,
+  "single_channel_replicated": true,
+  "slice_count": null,
+  "slice_order": null,
+  "source_images": [
+    {
+      "filename": "BT1.jpeg",
+      "metadata": {
+        "auto_downsampled": true,
+        "downsampled_for_cpu": true,
+        "height_px": 2048,
+        "original_bit_depth": 8,
+        "original_color_mode": "RGB",
+        "original_dimensions_px": {
+          "height_px": 2048,
+          "width_px": 2048
+        },
+        "original_format": "JPEG",
+        "width_px": 2048,
+        "working_dimensions_px": {
+          "height_px": 256,
+          "width_px": 256
+        },
+        "working_height_px": 256,
+        "working_width_px": 256
+      },
+      "slot": "image"
+    }
+  ],
+  "source_kind": "pseudo_3d_from_2d",
+  "spacing_mm_zyx": [
+    18.766128540039062,
+    8.0,
+    8.0
+  ],
+  "t1_path": "Scan_1/t1.nii.gz",
+  "t1ce_path": "Scan_1/t1ce.nii.gz",
+  "t2_flair_path": "Scan_1/flair.nii.gz",
+  "t2_path": "Scan_1/t2.nii.gz",
+  "template_alignment": {
+    "aligned_center_slice_iou": 1.0,
+    "matched_slice_index": 53,
+    "silhouette_iou": 0.945186991162001,
+    "target_foreground_bbox_yx": [
+      39,
+      227,
+      51,
+      203
+    ],
+    "template_target_depth_slices": 63,
+    "template_z_extent_slices": 77
+  },
+  "template_artifact": "pseudo3d/reference_brain_mask.npz",
+  "template_guided": true,
+  "template_method": "binary T1 nonzero envelope from a seg-verified tumor-free hemisphere, mirrored across the midsagittal plane and resampled to isotropic spacing",
+  "template_source": "BraTS20_Training_007; mirrored low_index healthy hemisphere",
+  "upload_total_bytes": 946722,
+  "volume_shape_zyx": [
+    63,
+    256,
+    256
+  ],
+  "warnings": [
+    "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+    "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+    "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+    "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+  ],
+  "working_dimensions_px": {
+    "height_px": 256,
+    "width_px": 256
+  }
+}

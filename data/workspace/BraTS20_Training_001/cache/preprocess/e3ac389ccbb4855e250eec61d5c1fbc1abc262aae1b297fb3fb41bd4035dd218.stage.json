@@ -1,0 +1,263 @@
+{
+  "artifacts": [
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          -239.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": false,
+          "is_pseudo_3d": false,
+          "single_channel_replicated": false,
+          "source_kind": "real_3d",
+          "warnings": [
+            "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+            "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          155,
+          240,
+          240
+        ],
+        "spacing_mm": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "t1_normalized",
+      "path": "preprocessing/e3ac389ccbb4855e250eec61d5c1fbc1abc262aae1b297fb3fb41bd4035dd218/t1_normalized.npz",
+      "sha256": "94361d7cd7df47503113f2625e6c60e5f01ed8d59aaa9805bffb9c9db1076662"
+    },
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          -239.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": false,
+          "is_pseudo_3d": false,
+          "single_channel_replicated": false,
+          "source_kind": "real_3d",
+          "warnings": [
+            "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+            "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          155,
+          240,
+          240
+        ],
+        "spacing_mm": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "t1ce_normalized",
+      "path": "preprocessing/e3ac389ccbb4855e250eec61d5c1fbc1abc262aae1b297fb3fb41bd4035dd218/t1ce_normalized.npz",
+      "sha256": "56bf7e4f4f8374fc0aa0d73f40d5a69cdefbbbefc2f13f1b822836656540d410"
+    },
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          -239.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": false,
+          "is_pseudo_3d": false,
+          "single_channel_replicated": false,
+          "source_kind": "real_3d",
+          "warnings": [
+            "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+            "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          155,
+          240,
+          240
+        ],
+        "spacing_mm": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "t2_normalized",
+      "path": "preprocessing/e3ac389ccbb4855e250eec61d5c1fbc1abc262aae1b297fb3fb41bd4035dd218/t2_normalized.npz",
+      "sha256": "ae9e65a9544b8d7d387f4d4ed22b0da04ef2e56b07b2c3c4a1f8d4cc6123f7e8"
+    },
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          -239.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": false,
+          "is_pseudo_3d": false,
+          "single_channel_replicated": false,
+          "source_kind": "real_3d",
+          "warnings": [
+            "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+            "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          155,
+          240,
+          240
+        ],
+        "spacing_mm": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "t2_flair_normalized",
+      "path": "preprocessing/e3ac389ccbb4855e250eec61d5c1fbc1abc262aae1b297fb3fb41bd4035dd218/t2_flair_normalized.npz",
+      "sha256": "f252f8229076d16db41eab7a77c8036aeea006fb501d8b92b515719fd4dae092"
+    },
+    {
+      "kind": "brain_mask",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          -239.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": false,
+          "is_pseudo_3d": false,
+          "single_channel_replicated": false,
+          "source_kind": "real_3d",
+          "warnings": [
+            "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+            "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          155,
+          240,
+          240
+        ],
+        "spacing_mm": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "name": "brain_mask",
+      "path": "preprocessing/e3ac389ccbb4855e250eec61d5c1fbc1abc262aae1b297fb3fb41bd4035dd218/brain_mask.npz",
+      "sha256": "3b92c02b11f65948e71e60a425995ea47dca1802d3b64187b7af2479769ce3b6"
+    }
+  ],
+  "data_source": "REAL_SCAN",
+  "error": null,
+  "fallback_reason": null,
+  "fallback_used": false,
+  "finished_at": "2026-12-21T00:26:17.515270Z",
+  "metrics": {
+    "exclude_from_clinical_benchmarks": false,
+    "fallback_stage_count": 0,
+    "input_sequence_count": 4,
+    "is_pseudo_3d": false,
+    "n4_sequence_count": 4,
+    "quality_gate_passed_count": 4,
+    "registered_sequence_count": 3,
+    "simpleitk_registration_count": 3,
+    "single_channel_replicated": false,
+    "source_kind": "real_3d"
+  },
+  "parameter_hash": "e3ac389ccbb4855e250eec61d5c1fbc1abc262aae1b297fb3fb41bd4035dd218",
+  "stage_name": "preprocess",
+  "started_at": "2026-12-21T00:26:17.515230Z",
+  "status": "succeeded",
+  "warnings": [
+    "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+    "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+    "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+    "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+    "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+    "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+  ]
+}

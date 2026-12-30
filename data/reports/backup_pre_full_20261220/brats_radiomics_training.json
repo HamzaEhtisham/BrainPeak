@@ -1,0 +1,836 @@
+{
+  "brats_prealigned_caveat": true,
+  "class_counts": {
+    "1": {
+      "patients": 15,
+      "samples": 15
+    },
+    "2": {
+      "patients": 15,
+      "samples": 15
+    },
+    "4": {
+      "patients": 15,
+      "samples": 15
+    }
+  },
+  "class_to_model_index": {
+    "1": 0,
+    "2": 1,
+    "4": 2
+  },
+  "clinical_validation": false,
+  "created_at": "2026-12-20T06:55:15.592171+00:00",
+  "cv_splits": 5,
+  "cv_splitter": "StratifiedGroupKFold",
+  "cv_splitter_fallback_reason": null,
+  "data_source": "REAL_SCAN",
+  "failed_cases": [],
+  "fallback_feature_method": "src.radiomics.extractor.extract_radiomics deterministic fallback",
+  "feature_columns": [
+    "flair__firstorder_Energy",
+    "flair__firstorder_Entropy",
+    "flair__firstorder_Maximum",
+    "flair__firstorder_Mean",
+    "flair__firstorder_Median",
+    "flair__firstorder_Minimum",
+    "flair__firstorder_Std",
+    "flair__glcm_Contrast",
+    "flair__glcm_Energy",
+    "flair__glcm_Homogeneity",
+    "flair__gldm_DependenceNonUniformity",
+    "flair__glrlm_LongRunEmphasis",
+    "flair__glrlm_ShortRunEmphasis",
+    "flair__glszm_ZoneCount",
+    "flair__glszm_ZoneSizeNonUniformity",
+    "flair__ngtdm_Coarseness",
+    "flair__shape_BoundingBoxVoxels",
+    "flair__shape_SurfaceArea_mm2",
+    "flair__shape_VoxelVolume_cm3",
+    "t1__firstorder_Energy",
+    "t1__firstorder_Entropy",
+    "t1__firstorder_Maximum",
+    "t1__firstorder_Mean",
+    "t1__firstorder_Median",
+    "t1__firstorder_Minimum",
+    "t1__firstorder_Std",
+    "t1__glcm_Contrast",
+    "t1__glcm_Energy",
+    "t1__glcm_Homogeneity",
+    "t1__gldm_DependenceNonUniformity",
+    "t1__glrlm_LongRunEmphasis",
+    "t1__glrlm_ShortRunEmphasis",
+    "t1__glszm_ZoneCount",
+    "t1__glszm_ZoneSizeNonUniformity",
+    "t1__ngtdm_Coarseness",
+    "t1__shape_BoundingBoxVoxels",
+    "t1__shape_SurfaceArea_mm2",
+    "t1__shape_VoxelVolume_cm3",
+    "t1ce__firstorder_Energy",
+    "t1ce__firstorder_Entropy",
+    "t1ce__firstorder_Maximum",
+    "t1ce__firstorder_Mean",
+    "t1ce__firstorder_Median",
+    "t1ce__firstorder_Minimum",
+    "t1ce__firstorder_Std",
+    "t1ce__glcm_Contrast",
+    "t1ce__glcm_Energy",
+    "t1ce__glcm_Homogeneity",
+    "t1ce__gldm_DependenceNonUniformity",
+    "t1ce__glrlm_LongRunEmphasis",
+    "t1ce__glrlm_ShortRunEmphasis",
+    "t1ce__glszm_ZoneCount",
+    "t1ce__glszm_ZoneSizeNonUniformity",
+    "t1ce__ngtdm_Coarseness",
+    "t1ce__shape_BoundingBoxVoxels",
+    "t1ce__shape_SurfaceArea_mm2",
+    "t1ce__shape_VoxelVolume_cm3",
+    "t2__firstorder_Energy",
+    "t2__firstorder_Entropy",
+    "t2__firstorder_Maximum",
+    "t2__firstorder_Mean",
+    "t2__firstorder_Median",
+    "t2__firstorder_Minimum",
+    "t2__firstorder_Std",
+    "t2__glcm_Contrast",
+    "t2__glcm_Energy",
+    "t2__glcm_Homogeneity",
+    "t2__gldm_DependenceNonUniformity",
+    "t2__glrlm_LongRunEmphasis",
+    "t2__glrlm_ShortRunEmphasis",
+    "t2__glszm_ZoneCount",
+    "t2__glszm_ZoneSizeNonUniformity",
+    "t2__ngtdm_Coarseness",
+    "t2__shape_BoundingBoxVoxels",
+    "t2__shape_SurfaceArea_mm2",
+    "t2__shape_VoxelVolume_cm3"
+  ],
+  "feature_count": 76,
+  "feature_csv": "brats_radiomics_features.csv",
+  "grouping": {
+    "folds_asserted_disjoint": true,
+    "group_column": "patient_id",
+    "patient_leakage": false
+  },
+  "ibsi_certified": false,
+  "label_ids": [
+    1,
+    2,
+    4
+  ],
+  "label_semantics": {
+    "1": "NCR/NET",
+    "2": "ED",
+    "4": "ET"
+  },
+  "models": {
+    "random_forest": {
+      "balanced_accuracy": 0.8444444444444443,
+      "confusion_matrix": [
+        [
+          12,
+          2,
+          1
+        ],
+        [
+          2,
+          13,
+          0
+        ],
+        [
+          1,
+          1,
+          13
+        ]
+      ],
+      "cv_splits": 5,
+      "folds": [
+        {
+          "balanced_accuracy": 0.7777777777777777,
+          "confusion_matrix": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "fold": 1,
+          "macro_f1": 0.7833333333333333,
+          "patient_leakage": false,
+          "roc_auc": 0.9074074074074074,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_002",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_011",
+            "BraTS20_Training_012",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014",
+            "BraTS20_Training_015"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "fold": 2,
+          "macro_f1": 0.8857142857142857,
+          "patient_leakage": false,
+          "roc_auc": 1.0,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_012"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_002",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_011",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014",
+            "BraTS20_Training_015"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "fold": 3,
+          "macro_f1": 0.8857142857142857,
+          "patient_leakage": false,
+          "roc_auc": 0.9814814814814815,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_011",
+            "BraTS20_Training_015"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_002",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_012",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.7777777777777777,
+          "confusion_matrix": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "fold": 4,
+          "macro_f1": 0.7746031746031745,
+          "patient_leakage": false,
+          "roc_auc": 0.9444444444444443,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_002",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_011",
+            "BraTS20_Training_012",
+            "BraTS20_Training_015"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "fold": 5,
+          "macro_f1": 0.8857142857142857,
+          "patient_leakage": false,
+          "roc_auc": 0.9537037037037037,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_002",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_011",
+            "BraTS20_Training_012",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014",
+            "BraTS20_Training_015"
+          ]
+        }
+      ],
+      "macro_f1": 0.843015873015873,
+      "patient_leakage": false,
+      "roc_auc": 0.9574074074074073,
+      "roc_auc_undefined_reason": null,
+      "status": "completed"
+    },
+    "xgboost_cpu": {
+      "balanced_accuracy": 0.8666666666666666,
+      "confusion_matrix": [
+        [
+          13,
+          1,
+          1
+        ],
+        [
+          2,
+          13,
+          0
+        ],
+        [
+          1,
+          1,
+          13
+        ]
+      ],
+      "cv_splits": 5,
+      "folds": [
+        {
+          "balanced_accuracy": 0.7777777777777777,
+          "confusion_matrix": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "fold": 1,
+          "macro_f1": 0.7833333333333333,
+          "patient_leakage": false,
+          "roc_auc": 0.9074074074074074,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_002",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_011",
+            "BraTS20_Training_012",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014",
+            "BraTS20_Training_015"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "fold": 2,
+          "macro_f1": 0.8857142857142857,
+          "patient_leakage": false,
+          "roc_auc": 1.0,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_012"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_002",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_011",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014",
+            "BraTS20_Training_015"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "fold": 3,
+          "macro_f1": 0.8857142857142857,
+          "patient_leakage": false,
+          "roc_auc": 1.0,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_011",
+            "BraTS20_Training_015"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_002",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_012",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ]
+          ],
+          "fold": 4,
+          "macro_f1": 0.8857142857142858,
+          "patient_leakage": false,
+          "roc_auc": 0.9629629629629629,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_002",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_011",
+            "BraTS20_Training_012",
+            "BraTS20_Training_015"
+          ]
+        },
+        {
+          "balanced_accuracy": 0.8888888888888888,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "fold": 5,
+          "macro_f1": 0.8857142857142857,
+          "patient_leakage": false,
+          "roc_auc": 0.9074074074074074,
+          "roc_auc_reason": null,
+          "test_patient_count": 3,
+          "test_patients": [
+            "BraTS20_Training_005",
+            "BraTS20_Training_006",
+            "BraTS20_Training_007"
+          ],
+          "train_patient_count": 12,
+          "train_patients": [
+            "BraTS20_Training_001",
+            "BraTS20_Training_002",
+            "BraTS20_Training_003",
+            "BraTS20_Training_004",
+            "BraTS20_Training_008",
+            "BraTS20_Training_009",
+            "BraTS20_Training_010",
+            "BraTS20_Training_011",
+            "BraTS20_Training_012",
+            "BraTS20_Training_013",
+            "BraTS20_Training_014",
+            "BraTS20_Training_015"
+          ]
+        }
+      ],
+      "macro_f1": 0.8652380952380951,
+      "patient_leakage": false,
+      "roc_auc": 0.9555555555555555,
+      "roc_auc_undefined_reason": null,
+      "status": "completed"
+    }
+  },
+  "n_patients": 15,
+  "n_samples": 45,
+  "pyradiomics_used": false,
+  "requested_task": "auto",
+  "schema_version": 1,
+  "shap": {
+    "random_forest": {
+      "global_feature_importance": [
+        {
+          "feature": "t1ce__firstorder_Mean",
+          "mean_abs_shap": 0.05037519990989814
+        },
+        {
+          "feature": "t1ce__firstorder_Median",
+          "mean_abs_shap": 0.026956532764324633
+        },
+        {
+          "feature": "t1ce__glrlm_ShortRunEmphasis",
+          "mean_abs_shap": 0.02653496587464756
+        },
+        {
+          "feature": "flair__shape_BoundingBoxVoxels",
+          "mean_abs_shap": 0.02428427502081321
+        },
+        {
+          "feature": "t1ce__firstorder_Entropy",
+          "mean_abs_shap": 0.020167206417285515
+        },
+        {
+          "feature": "t1ce__glcm_Contrast",
+          "mean_abs_shap": 0.019940429145844908
+        },
+        {
+          "feature": "t1ce__glcm_Homogeneity",
+          "mean_abs_shap": 0.019236481681145876
+        },
+        {
+          "feature": "t1ce__glcm_Energy",
+          "mean_abs_shap": 0.017616996803147104
+        },
+        {
+          "feature": "t1__firstorder_Energy",
+          "mean_abs_shap": 0.016858220465264653
+        },
+        {
+          "feature": "t1ce__shape_BoundingBoxVoxels",
+          "mean_abs_shap": 0.015534466777527834
+        },
+        {
+          "feature": "t1ce__firstorder_Minimum",
+          "mean_abs_shap": 0.015016765989952644
+        },
+        {
+          "feature": "t1ce__glszm_ZoneSizeNonUniformity",
+          "mean_abs_shap": 0.014514793351369912
+        },
+        {
+          "feature": "t2__shape_BoundingBoxVoxels",
+          "mean_abs_shap": 0.01401194518208791
+        },
+        {
+          "feature": "t1ce__glrlm_LongRunEmphasis",
+          "mean_abs_shap": 0.01071284757832637
+        },
+        {
+          "feature": "t1ce__ngtdm_Coarseness",
+          "mean_abs_shap": 0.01042997748951429
+        },
+        {
+          "feature": "t1__shape_BoundingBoxVoxels",
+          "mean_abs_shap": 0.009690364428301705
+        },
+        {
+          "feature": "flair__firstorder_Energy",
+          "mean_abs_shap": 0.008725221429709626
+        },
+        {
+          "feature": "t1ce__firstorder_Energy",
+          "mean_abs_shap": 0.008589807326379881
+        },
+        {
+          "feature": "t1ce__firstorder_Std",
+          "mean_abs_shap": 0.007897807877882758
+        },
+        {
+          "feature": "t1ce__gldm_DependenceNonUniformity",
+          "mean_abs_shap": 0.0071206845774076264
+        }
+      ],
+      "method": "Tree SHAP mean absolute attribution",
+      "reason": null,
+      "shap_used": true
+    },
+    "xgboost_cpu": {
+      "global_feature_importance": [
+        {
+          "feature": "t1ce__firstorder_Mean",
+          "mean_abs_shap": 0.7754459187940315
+        },
+        {
+          "feature": "t1ce__firstorder_Energy",
+          "mean_abs_shap": 0.42551191206331607
+        },
+        {
+          "feature": "t1ce__glcm_Homogeneity",
+          "mean_abs_shap": 0.3399052619934082
+        },
+        {
+          "feature": "t1ce__glrlm_ShortRunEmphasis",
+          "mean_abs_shap": 0.25196988891672206
+        },
+        {
+          "feature": "t1ce__firstorder_Maximum",
+          "mean_abs_shap": 0.13426117367214627
+        },
+        {
+          "feature": "flair__shape_BoundingBoxVoxels",
+          "mean_abs_shap": 0.09106745962398471
+        },
+        {
+          "feature": "t1ce__firstorder_Minimum",
+          "mean_abs_shap": 0.0670588645670149
+        },
+        {
+          "feature": "flair__ngtdm_Coarseness",
+          "mean_abs_shap": 0.04204125785165363
+        },
+        {
+          "feature": "t1__firstorder_Maximum",
+          "mean_abs_shap": 0.037158190293444526
+        },
+        {
+          "feature": "flair__glszm_ZoneCount",
+          "mean_abs_shap": 0.030207341136755765
+        },
+        {
+          "feature": "t1__ngtdm_Coarseness",
+          "mean_abs_shap": 0.029346717121424497
+        },
+        {
+          "feature": "t2__firstorder_Energy",
+          "mean_abs_shap": 0.028264825846310015
+        },
+        {
+          "feature": "t1__firstorder_Mean",
+          "mean_abs_shap": 0.02810518930631655
+        },
+        {
+          "feature": "flair__firstorder_Entropy",
+          "mean_abs_shap": 0.024912705769141515
+        },
+        {
+          "feature": "flair__glcm_Contrast",
+          "mean_abs_shap": 0.02434328059769339
+        },
+        {
+          "feature": "t1ce__glcm_Contrast",
+          "mean_abs_shap": 0.02081931961907281
+        },
+        {
+          "feature": "flair__glrlm_LongRunEmphasis",
+          "mean_abs_shap": 0.017551562438408535
+        },
+        {
+          "feature": "t1__glcm_Contrast",
+          "mean_abs_shap": 0.016971055445847687
+        },
+        {
+          "feature": "t1__glcm_Energy",
+          "mean_abs_shap": 0.016834968852776067
+        },
+        {
+          "feature": "t1__glrlm_LongRunEmphasis",
+          "mean_abs_shap": 0.015580444686390735
+        }
+      ],
+      "method": "Tree SHAP mean absolute attribution",
+      "reason": null,
+      "shap_used": true
+    }
+  },
+  "shap_used": true,
+  "skipped_cases": [],
+  "status": "completed",
+  "task": "subregion",
+  "task_selection_reason": "name_mapping.csv was absent, did not cover both HGG and LGG among selected cases, or had only one grade; auto mode selected subregion classification.",
+  "warnings": [
+    "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+    "Deterministic fallback features are not PyRadiomics features and are not IBSI-certified.",
+    "Cross-validation estimates describe only the supplied local data; clinical validation was not performed.",
+    "No pseudo-3D cases or cases marked exclude_from_clinical_benchmarks were selected."
+  ]
+}

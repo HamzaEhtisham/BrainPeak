@@ -1,0 +1,548 @@
+{
+  "artifacts": [
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": true,
+          "is_pseudo_3d": true,
+          "single_channel_replicated": true,
+          "source_kind": "pseudo_3d_from_2d",
+          "warnings": [
+            "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+            "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+            "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+            "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          63,
+          256,
+          256
+        ],
+        "spacing_mm": [
+          18.766128540039062,
+          8.0,
+          8.0
+        ]
+      },
+      "name": "t1_normalized",
+      "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t1_normalized.npz",
+      "sha256": "b2577c5983bfe9713253f657783aca3d4aea024957bb6664a2b35b6adf043786"
+    },
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": true,
+          "is_pseudo_3d": true,
+          "single_channel_replicated": true,
+          "source_kind": "pseudo_3d_from_2d",
+          "warnings": [
+            "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+            "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+            "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+            "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          63,
+          256,
+          256
+        ],
+        "spacing_mm": [
+          18.766128540039062,
+          8.0,
+          8.0
+        ]
+      },
+      "name": "t1ce_normalized",
+      "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t1ce_normalized.npz",
+      "sha256": "24c24fe4d1a4d322bad33fe7c18d79f39e26cea1076f1b0f3a870b878ac321fe"
+    },
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": true,
+          "is_pseudo_3d": true,
+          "single_channel_replicated": true,
+          "source_kind": "pseudo_3d_from_2d",
+          "warnings": [
+            "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+            "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+            "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+            "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          63,
+          256,
+          256
+        ],
+        "spacing_mm": [
+          18.766128540039062,
+          8.0,
+          8.0
+        ]
+      },
+      "name": "t2_normalized",
+      "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t2_normalized.npz",
+      "sha256": "81ad564aac2f7a3266dc9fda730f1c4390d49c73a996152346213012304ec197"
+    },
+    {
+      "kind": "normalized_volume",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": true,
+          "is_pseudo_3d": true,
+          "single_channel_replicated": true,
+          "source_kind": "pseudo_3d_from_2d",
+          "warnings": [
+            "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+            "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+            "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+            "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          63,
+          256,
+          256
+        ],
+        "spacing_mm": [
+          18.766128540039062,
+          8.0,
+          8.0
+        ]
+      },
+      "name": "t2_flair_normalized",
+      "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t2_flair_normalized.npz",
+      "sha256": "3d299691a658d8a736f25e43e7861656c5431847cfb9ef3cee6c72e099a63f62"
+    },
+    {
+      "kind": "brain_mask",
+      "metadata": {
+        "coordinate_system": "LPS",
+        "direction": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "provenance": {
+          "exclude_from_clinical_benchmarks": true,
+          "is_pseudo_3d": true,
+          "single_channel_replicated": true,
+          "source_kind": "pseudo_3d_from_2d",
+          "warnings": [
+            "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+            "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+            "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+            "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+          ]
+        },
+        "sequence": "t2_flair",
+        "shape": [
+          63,
+          256,
+          256
+        ],
+        "spacing_mm": [
+          18.766128540039062,
+          8.0,
+          8.0
+        ]
+      },
+      "name": "brain_mask",
+      "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/brain_mask.npz",
+      "sha256": "2fadd3624e535e76dcc8b55ca1c00dd1055fed536af871241c33d6f3e0165515"
+    }
+  ],
+  "cache_hit": false,
+  "case_id": "Scan_1",
+  "created_at": "2026-12-21T05:27:42.872151+00:00",
+  "data_source": "SYNTHETIC_PHANTOM",
+  "error": null,
+  "finished_at": "2026-12-21T05:29:26.757314+00:00",
+  "inputs": {
+    "t1_path": "Scan_1/t1.nii.gz",
+    "t1ce_path": "Scan_1/t1ce.nii.gz",
+    "t2_flair_path": "Scan_1/flair.nii.gz",
+    "t2_path": "Scan_1/t2.nii.gz"
+  },
+  "job_id": "863551e9d024454f9838f6d296312e02",
+  "job_type": "case_preprocessing",
+  "provenance": {
+    "exclude_from_clinical_benchmarks": true,
+    "is_pseudo_3d": true,
+    "single_channel_replicated": true,
+    "source_kind": "pseudo_3d_from_2d",
+    "warnings": [
+      "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+      "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+      "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+      "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+    ]
+  },
+  "stage_result": {
+    "artifacts": [
+      {
+        "kind": "normalized_volume",
+        "metadata": {
+          "coordinate_system": "LPS",
+          "direction": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "provenance": {
+            "exclude_from_clinical_benchmarks": true,
+            "is_pseudo_3d": true,
+            "single_channel_replicated": true,
+            "source_kind": "pseudo_3d_from_2d",
+            "warnings": [
+              "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+              "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+              "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+              "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+            ]
+          },
+          "sequence": "t2_flair",
+          "shape": [
+            63,
+            256,
+            256
+          ],
+          "spacing_mm": [
+            18.766128540039062,
+            8.0,
+            8.0
+          ]
+        },
+        "name": "t1_normalized",
+        "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t1_normalized.npz",
+        "sha256": "b2577c5983bfe9713253f657783aca3d4aea024957bb6664a2b35b6adf043786"
+      },
+      {
+        "kind": "normalized_volume",
+        "metadata": {
+          "coordinate_system": "LPS",
+          "direction": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "provenance": {
+            "exclude_from_clinical_benchmarks": true,
+            "is_pseudo_3d": true,
+            "single_channel_replicated": true,
+            "source_kind": "pseudo_3d_from_2d",
+            "warnings": [
+              "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+              "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+              "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+              "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+            ]
+          },
+          "sequence": "t2_flair",
+          "shape": [
+            63,
+            256,
+            256
+          ],
+          "spacing_mm": [
+            18.766128540039062,
+            8.0,
+            8.0
+          ]
+        },
+        "name": "t1ce_normalized",
+        "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t1ce_normalized.npz",
+        "sha256": "24c24fe4d1a4d322bad33fe7c18d79f39e26cea1076f1b0f3a870b878ac321fe"
+      },
+      {
+        "kind": "normalized_volume",
+        "metadata": {
+          "coordinate_system": "LPS",
+          "direction": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "provenance": {
+            "exclude_from_clinical_benchmarks": true,
+            "is_pseudo_3d": true,
+            "single_channel_replicated": true,
+            "source_kind": "pseudo_3d_from_2d",
+            "warnings": [
+              "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+              "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+              "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+              "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+            ]
+          },
+          "sequence": "t2_flair",
+          "shape": [
+            63,
+            256,
+            256
+          ],
+          "spacing_mm": [
+            18.766128540039062,
+            8.0,
+            8.0
+          ]
+        },
+        "name": "t2_normalized",
+        "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t2_normalized.npz",
+        "sha256": "81ad564aac2f7a3266dc9fda730f1c4390d49c73a996152346213012304ec197"
+      },
+      {
+        "kind": "normalized_volume",
+        "metadata": {
+          "coordinate_system": "LPS",
+          "direction": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "provenance": {
+            "exclude_from_clinical_benchmarks": true,
+            "is_pseudo_3d": true,
+            "single_channel_replicated": true,
+            "source_kind": "pseudo_3d_from_2d",
+            "warnings": [
+              "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+              "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+              "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+              "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+            ]
+          },
+          "sequence": "t2_flair",
+          "shape": [
+            63,
+            256,
+            256
+          ],
+          "spacing_mm": [
+            18.766128540039062,
+            8.0,
+            8.0
+          ]
+        },
+        "name": "t2_flair_normalized",
+        "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/t2_flair_normalized.npz",
+        "sha256": "3d299691a658d8a736f25e43e7861656c5431847cfb9ef3cee6c72e099a63f62"
+      },
+      {
+        "kind": "brain_mask",
+        "metadata": {
+          "coordinate_system": "LPS",
+          "direction": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "origin_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "provenance": {
+            "exclude_from_clinical_benchmarks": true,
+            "is_pseudo_3d": true,
+            "single_channel_replicated": true,
+            "source_kind": "pseudo_3d_from_2d",
+            "warnings": [
+              "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+              "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+              "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+              "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+            ]
+          },
+          "sequence": "t2_flair",
+          "shape": [
+            63,
+            256,
+            256
+          ],
+          "spacing_mm": [
+            18.766128540039062,
+            8.0,
+            8.0
+          ]
+        },
+        "name": "brain_mask",
+        "path": "preprocessing/598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5/brain_mask.npz",
+        "sha256": "2fadd3624e535e76dcc8b55ca1c00dd1055fed536af871241c33d6f3e0165515"
+      }
+    ],
+    "data_source": "SYNTHETIC_PHANTOM",
+    "error": null,
+    "fallback_reason": null,
+    "fallback_used": false,
+    "finished_at": "2026-12-21T05:29:26.038167Z",
+    "metrics": {
+      "exclude_from_clinical_benchmarks": true,
+      "fallback_stage_count": 0,
+      "input_sequence_count": 4,
+      "is_pseudo_3d": true,
+      "n4_sequence_count": 4,
+      "quality_gate_passed_count": 4,
+      "registered_sequence_count": 3,
+      "simpleitk_registration_count": 3,
+      "single_channel_replicated": true,
+      "source_kind": "pseudo_3d_from_2d"
+    },
+    "parameter_hash": "598ca07b4ee0d078cabbe1a8d712c3eb3c5af6cde2ff271e6b8552077b73e0e5",
+    "stage_name": "preprocess",
+    "started_at": "2026-12-21T05:29:26.038127Z",
+    "status": "succeeded",
+    "warnings": [
+      "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+      "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+      "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+      "quality_gate: Clipping bounds were not configured; clipping check is structurally inactive.",
+      "Reference 3D brain shape aligned to the 2D image; depth is estimated, not real patient MRI anatomy. The bright-region display is illustrative only.",
+      "Spacing is user-supplied or default-assumed; the converter does not infer physical calibration from image pixels.",
+      "Source 2D images were downsampled to a maximum working side of 256 pixels for CPU memory safety. Analysis uses the working grid; output X/Y spacing is scaled to preserve the user-assumed in-plane field of view, not a measured calibration.",
+      "The Z spacing is geometrically derived after the pseudo-depth clamp to keep the ellipsoidal prior rounded; it is not a measured scanner spacing."
+    ]
+  },
+  "started_at": "2026-12-21T05:27:43.033515+00:00",
+  "status": "succeeded",
+  "traceback": null
+}

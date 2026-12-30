@@ -1,0 +1,28 @@
+{
+  "case_id": "BraTS20_Training_369",
+  "created_at": "2026-12-20T11:50:54.792248+00:00",
+  "data_source": "REAL_SCAN",
+  "error": "ValueError: quality gate rejected input sequences: t1ce",
+  "finished_at": "2026-12-20T11:51:02.616163+00:00",
+  "inputs": {
+    "t1_path": "BraTS20_Training_369/BraTS20_Training_369_t1.nii",
+    "t1ce_path": "BraTS20_Training_369/BraTS20_Training_369_t1ce.nii",
+    "t2_flair_path": "BraTS20_Training_369/BraTS20_Training_369_flair.nii",
+    "t2_path": "BraTS20_Training_369/BraTS20_Training_369_t2.nii"
+  },
+  "job_id": "7161ecee3db54baeb3326a9fcc0d8a75",
+  "job_type": "case_preprocessing",
+  "provenance": {
+    "exclude_from_clinical_benchmarks": false,
+    "is_pseudo_3d": false,
+    "single_channel_replicated": false,
+    "source_kind": "real_3d",
+    "warnings": [
+      "BraTS 2020 scans are pre-skull-stripped, co-registered, and resampled to 1 mm\u00b3.",
+      "N4 bias correction, registration, and skull stripping were not repeated because this dataset is pre-aligned."
+    ]
+  },
+  "started_at": "2026-12-20T11:50:54.831699+00:00",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/hp/Desktop/DIP Project/src/api/app.py\", line 633, in _run_preprocess_job\n    execution = orchestrator.run_stage(\"preprocess\", parameters, execute_preprocessing)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/c/Users/hp/Desktop/DIP Project/src/pipeline/orchestrator.py\", line 38, in run_stage\n    result = operation()\n             ^^^^^^^^^^^\n  File \"/mnt/c/Users/hp/Desktop/DIP Project/src/api/app.py\", line 507, in execute_preprocessing\n    raise ValueError(f\"quality gate rejected input sequences: {', '.join(rejected)}\")\nValueError: quality gate rejected input sequences: t1ce\n"
+}
