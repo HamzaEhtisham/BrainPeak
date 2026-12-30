@@ -227,3 +227,11 @@ input[type=file]::file-selector-button{background:#1c3046;color:#d9e7f6;padding:
 .bp-saved { padding: 20px; display: grid; gap: 16px; text-align: center; }
 .bp-saved canvas { width: min(100%, 55vh, 620px); margin: auto; background: black; }
 .bp-saved input[type=range] { display: block; width: min(100%, 620px); margin: 12px auto; accent-color: #53dfd0; }
+.bp-saved .bp-orbit { cursor: grab; touch-action: none; background: radial-gradient(ellipse, #162c41, #050c16 73%); border-radius: 16px; }
+.bp-saved .bp-orbit:active { cursor: grabbing; }
+.bp-model-controls { display: flex; align-items: center; justify-content: center; gap: 10px 24px; flex-wrap: wrap; font-size: 14px; }
+.bp-model-controls .bp-link[aria-pressed=false] { color: #9eb0c6; }
+.bp-model-controls .bp-link[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px; }
+.bp-saved .bp-model-controls input[type=range] { width: 150px; }
+.bp-saved input[type=checkbox] { width: auto; accent-color: #53dfd0; }
+.bp-saved small { color: var(--dim); }
